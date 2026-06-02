@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Presentes - Lavínia</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at top, rgba(255,220,140,.22), transparent 28%),
+    linear-gradient(180deg, #061430 0%, #09265b 55%, #020814 100%);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#d9b45f 1px, transparent 1px);
+  background-size: 34px 34px, 58px 58px;
+}
+.wrap {
+  width: min(92%, 820px);
+  margin: 0 auto;
+  padding: 34px 0 42px;
+}
+.panel {
+  position: relative;
+  border: 1px solid rgba(219,178,89,.75);
+  border-radius: 28px;
+  padding: 28px 22px;
+  background: rgba(2, 12, 35, .72);
+  box-shadow: 0 0 35px rgba(219,178,89,.18), inset 0 0 26px rgba(255,255,255,.04);
+  overflow: hidden;
+}
+.panel::before, .panel::after {
+  content: "❄";
+  position: absolute;
+  color: rgba(219,178,89,.8);
+  font-size: 42px;
+}
+.panel::before { top: 12px; left: 18px; }
+.panel::after { bottom: 12px; right: 18px; }
+.header { text-align: center; margin-bottom: 24px; }
+.kicker {
+  color: #dcb15a;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+h1 {
+  margin: 8px 0 12px;
+  color: #f2d07a;
+  font-size: clamp(34px, 8vw, 58px);
+  font-weight: normal;
+}
+.intro {
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-size: 18px;
+}
+.grid { display: grid; gap: 14px; margin-top: 22px; }
+.card {
+  border: 1px solid rgba(219,178,89,.42);
+  border-radius: 18px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+}
+.card h2 {
+  color: #f2d07a;
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+.card p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 17px;
+}
+.pix {
+  margin-top: 18px;
+  text-align: center;
+  border: 1px solid rgba(242,208,122,.9);
+  border-radius: 22px;
+  padding: 22px;
+  background: rgba(219,178,89,.12);
+}
+.pix h2 { color: #f2d07a; margin: 0 0 12px; }
+.pix-key {
+  font-size: 22px;
+  color: #f2d07a;
+  letter-spacing: 1px;
+}
+button, .back {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: 1px solid rgba(242,208,122,.9);
+  border-radius: 999px;
+  background: transparent;
+  color: #f2d07a;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+.footer {
+  text-align: center;
+  margin-top: 22px;
+  line-height: 1.6;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel">
+      <div class="header">
+        <div class="kicker">Lavínia Lopes Fernandes</div>
+        <h1>✨ Sugestões de Presentes ✨</h1>
+        <p class="intro">Sua presença já é um presente muito especial para mim! 💖<br>
+        Mas, para quem gostaria de me presentear, preparei algumas sugestões que combinam com o meu estilo.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card"><h2>💄 Maquiagem</h2><p>Marcas que adoro: Nina Secrets, Bruna Tavares e Océane.</p></div>
+        <div class="card"><h2>📚 Livros</h2><p>Gêneros favoritos: fantasia, romance, suspense, terror e mistério. Vale também vale-presente/voucher de livrarias.</p></div>
+        <div class="card"><h2>🌸 Perfumes e Body Splashes</h2><p>Prefiro fragrâncias florais e/ou adocicadas.</p></div>
+        <div class="card"><h2>✨ Acessórios</h2><p>Colares e brincos dourados são os meus favoritos.</p></div>
+        <div class="card"><h2>👜 Bolsas e Necessaires</h2><p>Sempre serão muito bem-vindas!</p></div>
+      </div>
+
+      <div class="pix">
+        <h2>💝 Presente em dinheiro (Pix)</h2>
+        <p>Titular: <strong>Lavínia Lopes Fernandes</strong></p>
+        <p>Chave Pix:</p>
+        <p class="pix-key" id="pix">456.713.048-06</p>
+        <button onclick="copyPix()">Copiar Pix</button>
+      </div>
+
+      <p class="footer">Agradeço de coração pelo carinho e por fazer parte deste momento tão importante da minha vida! 💕🎉</p>
+      <p style="text-align:center"><a class="back" href="index.html">Voltar ao convite</a></p>
+    </section>
+  </main>
+
+<script>
+function copyPix(){
+  navigator.clipboard.writeText('456.713.048-06');
+  alert('Pix copiado!');
+}
+</script>
+</body>
+</html>
